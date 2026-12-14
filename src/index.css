@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #14532D;
+  --color-action: #1E7A3E;
+  --color-footer: #0F2E1B;
+  --color-turmeric: #F4C430;
+  --color-brown-accent: #B7791F;
+  --color-dates-brown: #5A2E1E;
+  --color-page-bg: #F6F8F6;
+  --color-card-bg: #FFFFFF;
+  --color-border: #ECEAE0;
+  --color-text: #1B1F1A;
+  --color-muted: #5B6358;
+  --color-organic-bg: #E6F2E8;
+  --color-organic-text: #1E5B32;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-text);
+    background-color: var(--color-page-bg);
+  }
+
+  body {
+    font-family: 'Figtree', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+}
+
+/* Container helper: max-width 1320px, 24px side padding */
+.tz-container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Marquee animation (transform only) */
+@keyframes tz-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tz-marquee 32s linear infinite;
+}
+
+/* Cart pop animation (transform only) */
+@keyframes tz-cart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tz-cart-pop {
+  animation: tz-cart-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hero gentle float (transform only) */
+@keyframes tz-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.tz-hero-float {
+  animation: tz-float 4.8s ease-in-out infinite;
+}
+
+/* Hero slide track transition: cubic-bezier(.7,0,.2,1) over 0.9s */
+.tz-hero-track {
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Hero text fade-up when active */
+.tz-hero-text {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s ease-out 0.2s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.tz-hero-text-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hero progress bar (transform: scaleX only) */
+@keyframes tz-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.tz-hero-progress {
+  transform-origin: left center;
+  animation: tz-progress 5s linear forwards;
+}
+
+.tz-hero-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Category tile staggered fade-up on load */
+@keyframes tz-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tz-stagger-tile {
+  opacity: 0;
+  animation: tz-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal section */
+.tz-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tz-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide scrollbars on horizontal product rails while keeping scroll */
+.tz-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tz-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Toast entrance */
+@keyframes tz-toast-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tz-toast {
+  animation: tz-toast-in 0.22s ease-out forwards;
+}
+
+/* Respect prefers-reduced-motion: disable all animation, show slide text statically */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tz-marquee-track,
+  .tz-cart-pop,
+  .tz-hero-float,
+  .tz-hero-progress,
+  .tz-stagger-tile,
+  .tz-toast {
+    animation: none !important;
+  }
+
+  .tz-hero-track,
+  .tz-hero-text,
+  .tz-reveal {
+    transition: none !important;
+  }
+
+  .tz-hero-text,
+  .tz-stagger-tile,
+  .tz-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
