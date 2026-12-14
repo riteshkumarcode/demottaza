@@ -4,8 +4,8 @@ import { CATEGORIES } from '../data/products';
 
 export default function Footer() {
   return (
-    <footer className="bg-footer text-white mt-16">
-      <div className="tz-container py-12">
+    <footer className="bg-footer text-white mt-14 sm:mt-16">
+      <div className="tz-container pt-10 pb-24 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
           <div>
             <Link to="/" className="inline-flex items-center min-h-[44px]" aria-label="Taazamati home">

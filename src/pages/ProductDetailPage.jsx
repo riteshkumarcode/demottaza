@@ -236,25 +236,25 @@ export default function ProductDetailPage() {
           <div className="mt-7 pt-6 border-t border-borderWarm">
             <h2 className="font-heading font-bold text-base text-ink mb-3">Product details</h2>
             <dl className="divide-y divide-borderWarm text-sm">
-              <div className="py-2.5 grid grid-cols-3 gap-2">
+              <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2">
                 <dt className="text-muted font-medium">Ingredients</dt>
-                <dd className="col-span-2 text-ink font-medium">{product.details.ingredients}</dd>
+                <dd className="sm:col-span-2 text-ink font-medium">{product.details.ingredients}</dd>
               </div>
-              <div className="py-2.5 grid grid-cols-3 gap-2">
+              <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2">
                 <dt className="text-muted font-medium">Shelf life</dt>
-                <dd className="col-span-2 text-ink font-medium">{product.details.shelfLife}</dd>
+                <dd className="sm:col-span-2 text-ink font-medium">{product.details.shelfLife}</dd>
               </div>
-              <div className="py-2.5 grid grid-cols-3 gap-2">
+              <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2">
                 <dt className="text-muted font-medium">Storage</dt>
-                <dd className="col-span-2 text-ink font-medium">{product.details.storage}</dd>
+                <dd className="sm:col-span-2 text-ink font-medium">{product.details.storage}</dd>
               </div>
-              <div className="py-2.5 grid grid-cols-3 gap-2">
+              <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2">
                 <dt className="text-muted font-medium">Certification</dt>
-                <dd className="col-span-2 text-ink font-medium">{product.details.certification}</dd>
+                <dd className="sm:col-span-2 text-ink font-medium">{product.details.certification}</dd>
               </div>
-              <div className="py-2.5 grid grid-cols-3 gap-2">
+              <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2">
                 <dt className="text-muted font-medium">Origin</dt>
-                <dd className="col-span-2 text-ink font-medium">{product.details.origin}</dd>
+                <dd className="sm:col-span-2 text-ink font-medium">{product.details.origin}</dd>
               </div>
             </dl>
           </div>

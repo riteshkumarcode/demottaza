@@ -299,7 +299,7 @@ export default function CategoryPage() {
               </div>
             </div>
           ) : (
-            <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(180px,1fr))]">
+            <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))]">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

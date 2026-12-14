@@ -17,6 +17,7 @@ export default function Header() {
   const [locationOpen, setLocationOpen] = useState(false);
   const [popping, setPopping] = useState(false);
   const searchBoxRef = useRef(null);
+  const locationBoxRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -30,6 +31,9 @@ export default function Header() {
     function handleOutside(e) {
       if (searchBoxRef.current && !searchBoxRef.current.contains(e.target)) {
         setSearchFocused(false);
+      }
+      if (locationBoxRef.current && !locationBoxRef.current.contains(e.target)) {
+        setLocationOpen(false);
       }
     }
     document.addEventListener('mousedown', handleOutside);
@@ -58,33 +62,74 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/[0.92] backdrop-blur-md border-b border-borderWarm">
-      <div className="tz-container py-3">
-        <div className="flex flex-wrap items-center gap-3 lg:gap-5">
+      <div className="tz-container py-2.5 sm:py-3">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 sm:gap-3 lg:gap-5">
           {/* Logo */}
           <Link
             to="/"
             className="min-h-[44px] inline-flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
             aria-label="Taazamati home"
           >
-            <Logo />
+            <Logo size="sm" />
           </Link>
 
+          {/* Login & Cart (stays on Row 1 on mobile, moves to right end on desktop) */}
+          <div className="flex items-center gap-1.5 sm:gap-3 ml-auto lg:order-last">
+            <Link
+              to="/login"
+              className="min-h-[44px] px-2.5 sm:px-4 rounded-[12px] inline-flex items-center gap-1.5 sm:gap-2 text-sm font-semibold text-ink hover:bg-pageBg transition-colors"
+            >
+              <User className="w-4 h-4 text-primary shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              <span>Login</span>
+            </Link>
+
+            <Link
+              to="/cart"
+              className={`min-h-[44px] px-3 sm:px-4 rounded-[12px] inline-flex items-center gap-2 font-bold text-xs sm:text-sm transition-colors shrink-0 ${
+                totalItems === 0
+                  ? 'bg-turmeric text-ink hover:brightness-95'
+                  : 'bg-action text-white hover:bg-primary'
+              } ${popping ? 'tz-cart-pop' : ''}`}
+              aria-label={
+                totalItems === 0
+                  ? 'My Cart, empty'
+                  : `My Cart, ${totalItems} items, total ₹${subtotal}`
+              }
+            >
+              <ShoppingBag className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              {totalItems === 0 ? (
+                <span>My Cart</span>
+              ) : (
+                <span className="flex flex-col leading-tight text-left">
+                  <span className="text-[11px] font-semibold opacity-90">
+                    {totalItems} {totalItems === 1 ? 'item' : 'items'}
+                  </span>
+                  <span className="text-xs sm:text-sm font-extrabold">₹{subtotal}</span>
+                </span>
+              )}
+            </Link>
+          </div>
+
           {/* Delivery & Location selector */}
-          <div className="relative">
+          <div ref={locationBoxRef} className="relative w-full lg:w-auto">
             <button
               type="button"
               onClick={() => setLocationOpen((o) => !o)}
-              className="min-h-[44px] px-2.5 py-1 rounded-[12px] hover:bg-pageBg transition-colors text-left flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="w-full lg:w-auto min-h-[44px] px-2.5 py-1 rounded-[12px] bg-pageBg/70 lg:bg-transparent hover:bg-pageBg transition-colors text-left flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-expanded={locationOpen}
               aria-haspopup="dialog"
             >
               <MapPin className="w-4 h-4 text-primary shrink-0" strokeWidth={2.2} aria-hidden="true" />
-              <span className="leading-tight">
+              <span className="leading-tight min-w-0 flex-1">
                 <span className="block text-xs font-extrabold text-ink">
                   Delivery in [X] hours
                 </span>
-                <span className="flex items-center gap-1 text-xs text-muted max-w-[170px] truncate">
-                  {selectedAddress ? `${selectedAddress.label} · Select your location` : 'Select your location'}
+                <span className="flex items-center gap-1 text-xs text-muted">
+                  <span className="truncate max-w-[240px] lg:max-w-[170px]">
+                    {selectedAddress
+                      ? `${selectedAddress.label} · Select your location`
+                      : 'Select your location'}
+                  </span>
                   <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </span>
               </span>
@@ -94,7 +139,7 @@ export default function Header() {
               <div
                 role="dialog"
                 aria-label="Select delivery location"
-                className="absolute left-0 mt-2 w-80 max-w-[calc(100vw-48px)] bg-white border border-borderWarm rounded-[16px] shadow-xl p-4 z-50"
+                className="absolute left-0 right-0 sm:right-auto mt-2 sm:w-80 bg-white border border-borderWarm rounded-[16px] shadow-xl p-4 z-50"
               >
                 <div className="flex items-center justify-between mb-3">
                   <p className="font-heading font-bold text-sm text-ink">Select your location</p>
@@ -135,7 +180,7 @@ export default function Header() {
           </div>
 
           {/* Rotating Search Box */}
-          <div ref={searchBoxRef} className="relative flex-1 min-w-[220px] order-4 lg:order-none w-full lg:w-auto">
+          <div ref={searchBoxRef} className="relative flex-1 min-w-0 w-full lg:w-auto">
             <form onSubmit={handleSearchSubmit} role="search">
               <label htmlFor="tz-header-search" className="sr-only">
                 Search organic products
@@ -194,43 +239,6 @@ export default function Header() {
                 )}
               </div>
             )}
-          </div>
-
-          {/* Login & Cart */}
-          <div className="flex items-center gap-2 sm:gap-3 ml-auto">
-            <Link
-              to="/login"
-              className="min-h-[44px] px-3 sm:px-4 rounded-[12px] inline-flex items-center gap-2 text-sm font-semibold text-ink hover:bg-pageBg transition-colors"
-            >
-              <User className="w-4 h-4 text-primary" strokeWidth={2.2} aria-hidden="true" />
-              <span>Login</span>
-            </Link>
-
-            <Link
-              to="/cart"
-              className={`min-h-[44px] px-4 rounded-[12px] inline-flex items-center gap-2.5 font-bold text-sm transition-colors shrink-0 ${
-                totalItems === 0
-                  ? 'bg-turmeric text-ink hover:brightness-95'
-                  : 'bg-action text-white hover:bg-primary'
-              } ${popping ? 'tz-cart-pop' : ''}`}
-              aria-label={
-                totalItems === 0
-                  ? 'My Cart, empty'
-                  : `My Cart, ${totalItems} items, total ₹${subtotal}`
-              }
-            >
-              <ShoppingBag className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-              {totalItems === 0 ? (
-                <span>My Cart</span>
-              ) : (
-                <span className="flex flex-col leading-tight text-left">
-                  <span className="text-[11px] font-semibold opacity-90">
-                    {totalItems} {totalItems === 1 ? 'item' : 'items'}
-                  </span>
-                  <span className="text-sm font-extrabold">₹{subtotal}</span>
-                </span>
-              )}
-            </Link>
           </div>
         </div>
       </div>

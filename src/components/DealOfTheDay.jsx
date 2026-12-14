@@ -51,9 +51,14 @@ export default function DealOfTheDay() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="flex overflow-x-auto snap-x snap-mandatory tz-no-scrollbar gap-3 pb-1 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
           {deals.map((product) => (
-            <ProductCard key={product.id} product={product} dealMode />
+            <ProductCard
+              key={product.id}
+              product={product}
+              dealMode
+              className="snap-start shrink-0 w-[235px] sm:w-auto"
+            />
           ))}
         </div>
       </div>

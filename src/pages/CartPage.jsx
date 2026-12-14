@@ -76,10 +76,10 @@ export default function CartPage() {
           {/* Line items */}
           <div className="bg-cardBg border border-borderWarm rounded-[18px] divide-y divide-borderWarm">
             {items.map((item) => (
-              <div key={item.key} className="p-4 flex items-center gap-4">
+              <div key={item.key} className="p-3.5 sm:p-4 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
                 <Link
                   to={`/product/${item.productId}`}
-                  className="w-20 h-20 rounded-[12px] overflow-hidden shrink-0 border border-borderWarm"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-[12px] overflow-hidden shrink-0 border border-borderWarm"
                   style={{ backgroundColor: item.tint }}
                 >
                   <SmartImage
@@ -92,7 +92,7 @@ export default function CartPage() {
                   />
                 </Link>
 
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-[140px]">
                   <Link
                     to={`/product/${item.productId}`}
                     className="font-semibold text-sm sm:text-base text-ink hover:text-primary line-clamp-2"
@@ -100,7 +100,7 @@ export default function CartPage() {
                     {item.name}
                   </Link>
                   <p className="text-xs text-muted mt-0.5">{item.unit}</p>
-                  <p className="text-sm font-extrabold text-ink mt-1.5">
+                  <p className="text-sm font-extrabold text-ink mt-1">
                     ₹{item.price * item.qty}
                     {item.qty > 1 && (
                       <span className="text-xs font-medium text-muted ml-1.5">
@@ -110,7 +110,7 @@ export default function CartPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+                <div className="w-full sm:w-auto flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0">
                   <div className="inline-flex items-center bg-action text-white rounded-[10px] min-h-[44px] overflow-hidden">
                     <button
                       type="button"

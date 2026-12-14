@@ -48,13 +48,13 @@ export default function ProductRail({ title, categorySlug, products }) {
 
       <div
         ref={railRef}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory tz-no-scrollbar pb-2"
+        className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory tz-no-scrollbar pb-2"
       >
         {products.map((product) => (
           <ProductCard
             key={product.id}
             product={product}
-            className="snap-start shrink-0 w-[195px] sm:w-[215px]"
+            className="snap-start shrink-0 w-[162px] sm:w-[215px]"
           />
         ))}
       </div>

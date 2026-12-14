@@ -60,9 +60,12 @@ export default function AccountPage() {
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Sidebar Tabs */}
-        <aside className="lg:col-span-3 bg-cardBg border border-borderWarm rounded-[18px] p-3">
-          <nav aria-label="Account sections" className="space-y-1">
+        {/* Sidebar Tabs (horizontal pills on mobile, vertical sidebar on lg) */}
+        <aside className="lg:col-span-3 bg-cardBg border border-borderWarm rounded-[18px] p-2.5 sm:p-3">
+          <nav
+            aria-label="Account sections"
+            className="flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto lg:overflow-visible tz-no-scrollbar"
+          >
             {TABS.map(({ id, label, icon: Icon }) => {
               const active = activeTab === id;
               return (
@@ -70,7 +73,7 @@ export default function AccountPage() {
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`w-full min-h-[48px] px-3.5 rounded-[12px] flex items-center gap-3 text-sm font-bold transition-colors ${
+                  className={`shrink-0 lg:w-full min-h-[44px] lg:min-h-[48px] px-3.5 rounded-[12px] flex items-center gap-2 lg:gap-3 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
                     active
                       ? 'bg-organicBg text-primary'
                       : 'text-ink hover:bg-pageBg font-semibold'
@@ -82,10 +85,10 @@ export default function AccountPage() {
               );
             })}
 
-            <div className="pt-2 mt-2 border-t border-borderWarm">
+            <div className="shrink-0 lg:pt-2 lg:mt-2 lg:border-t border-borderWarm">
               <Link
                 to="/"
-                className="w-full min-h-[48px] px-3.5 rounded-[12px] flex items-center gap-3 text-sm font-bold text-brownAccent hover:bg-pageBg transition-colors"
+                className="lg:w-full min-h-[44px] lg:min-h-[48px] px-3.5 rounded-[12px] flex items-center gap-2 lg:gap-3 text-xs sm:text-sm font-bold text-brownAccent hover:bg-pageBg whitespace-nowrap transition-colors"
               >
                 <LogOut className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 <span>Log out</span>
